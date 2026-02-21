@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Customers - Salon Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Customers</h1>
+
+    <form th:action="@{/customers}" method="post" class="form-grid">
+        <input type="text" name="name" placeholder="Customer name" required>
+        <input type="text" name="phone" placeholder="Phone number" required>
+        <button type="submit">Add Customer</button>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Phone</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="customer : ${customers}">
+            <td th:text="${customer.id}">1</td>
+            <td th:text="${customer.name}">Jane</td>
+            <td th:text="${customer.phone}">1234567890</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a th:href="@{/}">Back to Dashboard</a>
+</div>
+</body>
+</html>

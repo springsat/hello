@@ -1,11 +1,33 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-<meta charset="ISO-8859-1">
-<title>Hello Spring</title>
+    <meta charset="UTF-8">
+    <title>Salon Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<h1>hello</h1>
-<a href="Home.html">say hello</a>
+<div class="container">
+    <h1>Salon Management Dashboard</h1>
+    <div class="cards">
+        <div class="card">
+            <h2 th:text="${customerCount}">0</h2>
+            <p>Customers</p>
+        </div>
+        <div class="card">
+            <h2 th:text="${serviceCount}">0</h2>
+            <p>Services</p>
+        </div>
+        <div class="card">
+            <h2 th:text="${appointmentCount}">0</h2>
+            <p>Appointments</p>
+        </div>
+    </div>
+
+    <div class="nav-links">
+        <a th:href="@{/customers}">Manage Customers</a>
+        <a th:href="@{/services}">Manage Services</a>
+        <a th:href="@{/appointments}">Manage Appointments</a>
+    </div>
+</div>
 </body>
 </html>

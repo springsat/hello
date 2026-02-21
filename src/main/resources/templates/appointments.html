@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Appointments - Salon Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Appointments</h1>
+
+    <form th:action="@{/appointments}" method="post" class="form-grid">
+        <select name="customerName" required>
+            <option value="">Select Customer</option>
+            <option th:each="customer : ${customers}" th:value="${customer.name}" th:text="${customer.name}"></option>
+        </select>
+
+        <select name="serviceName" required>
+            <option value="">Select Service</option>
+            <option th:each="service : ${services}" th:value="${service.name}" th:text="${service.name}"></option>
+        </select>
+
+        <input type="date" name="date" required>
+        <input type="time" name="time" required>
+        <button type="submit">Book Appointment</button>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Service</th>
+            <th>Date</th>
+            <th>Time</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="appointment : ${appointments}">
+            <td th:text="${appointment.id}">1</td>
+            <td th:text="${appointment.customerName}">Jane</td>
+            <td th:text="${appointment.serviceName}">Hair Cut</td>
+            <td th:text="${appointment.date}">2026-02-21</td>
+            <td th:text="${appointment.time}">10:00</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a th:href="@{/}">Back to Dashboard</a>
+</div>
+</body>
+</html>
